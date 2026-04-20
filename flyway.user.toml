@@ -1,0 +1,7 @@
+[environments.development]
+user = "sa"
+password = "${localSecret.Flyway Desktop a3fd1c64-f139-4a0b-bf1d-f5b53ec56ede}"
+
+[environments.shadow]
+user = "sa"
+password = "${localSecret.Flyway Desktop 89bdf264-0d76-4784-9b03-20a7254246b5}"

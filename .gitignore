@@ -1,0 +1,3 @@
+.github/workflows/testing.yml
+schema-model/RedGateDatabaseInfo.xml
+*.bak

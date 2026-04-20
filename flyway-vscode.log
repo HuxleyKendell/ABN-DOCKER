@@ -1,0 +1,894 @@
+[2025-10-07T12:20:29.595Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T12:20:29.596Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T12:20:29.597Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T12:20:29.619Z] Found environments: 
+[2025-10-07T12:20:31.402Z] Starting scan for changes from environment: development
+[2025-10-07T12:20:31.403Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T12:20:36.523Z] Flyway exit code: non-zero
+[2025-10-07T12:20:36.524Z] Flyway stdout: {
+  "error" : {
+    "errorCode" : "ERROR",
+    "message" : "Upgrade required: flyway diff is not supported by Community. If you would like to start a free Enterprise trial, please run auth -startEnterpriseTrial -IAgreeToTheEula. If you believe you should be logged in, run auth -IAgreeToTheEula or ensure licensing is set correctly.",
+    "cause" : null
+  }
+}
+
+[2025-10-07T12:25:49.482Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T12:25:49.482Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T12:25:49.483Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T12:25:49.534Z] Found environments: 
+[2025-10-07T12:25:49.536Z] Checking Flyway authentication status...
+[2025-10-07T12:25:50.203Z] Running Flyway authentication...
+[2025-10-07T12:25:50.204Z] Flyway auth command: flyway auth -IAgreeToTheEula
+[2025-10-07T12:26:05.244Z] Starting scan for changes from environment: development
+[2025-10-07T12:26:05.245Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T12:26:05.643Z] Auth result success: true
+[2025-10-07T12:26:05.643Z] Auth stdout: Note: auth is not supported on WSL, nor when using SSH. Please run auth on a machine with an accessible browser or authorize using a permit environment variable
+
+If a login page is not launched, please log in at this URL: https://identityprovider.red-gate.com/connect/authorize?email_verified=required&scope=openid+email+RedGate.Public.Permits.Web+offline_access+RedGate.Public.Usage.Api+RedGate.Public.Trials.Api+Flyway.Service.Event.Api&response_type=code&ReturnUrl=%2Fconnect%2Fauthorize%2Fcallback&redirect_uri=http%3A%2F%2F127.0.0.1%3A61657&state=vYMoZxCX78oX-Qek2Y5c_CCnWDxEdiNX3cEqW0NvDng&code_challenge_method=S256&prompt=login&client_id=flyway-engine&code_challenge=riDwtqsOYve9ICPFvxKA_ExuNNfEQPWKA08WimCbBVw
+Or press Ctrl+C to exit
+You are now licensed for:
+Flyway Enterprise Edition 11.11.2 by Redgate
+
+
+---------------------------------------------------------------------------------------------------------
+A more recent version of Flyway is available. Find out more about Flyway 11.13.2 at https://rd.gt/3rXiSlV
+---------------------------------------------------------------------------------------------------------
+
+[2025-10-07T12:26:35.415Z] Flyway exit code: 0
+[2025-10-07T12:26:35.415Z] Flyway stdout: {
+  "differences" : [ {
+    "id" : "y7y.EDZfpdzO7Dh45lNcpq_HZMI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "EmployeeTerritories",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "yCC1vdtGjWgXez5t7wc3fvwIxUw",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "FlightRoute",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "J4b4EZXDZREwKHohiZB7aXgrVOE",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "Flight",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "0GRurPaS440OM4jbDJOleXFHP7g",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "MaintenanceLog",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "9Qqd6J1L30RkLxMH6HadlEhCRBo",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "Region",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "QWbrNMfsRMHDXk3GQpF2.15qtcM",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "Shippers",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "9z2yFOXs9xNt.o9NLlpchF9p2Bc",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "Suppliers",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "Et67OwDefUD5QIwkMINZ_tXC0o4",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Operation",
+      "name" : "Categories",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "5qEs3pslcisiZqVXdjtD6rG5XkY",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Operation",
+      "name" : "Employees",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "y58D4X2hsaGStw9JuxNkMCIagmw",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Operation",
+      "name" : "Products",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "Z_GOsaLjnEpeJpM8JFABBMzjgrQ",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "CustomerDemographics",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "1IHFv3WZHR63TgGK7bYlcVCwk3Y",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "CustomersFeedback",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "jtJGiu461jOkRty3A83UVHNNlz8",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "Customers",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "bgXz52mCzUqOiknUd1DPctC2lNM",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "DiscountCode",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "rBK2wr3PuHh5NEuWaZObVV2DIe4",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "LoyaltyProgram",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "KMRuJ2xM0vKGf4b7LQnfN_RYJ8Y",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "Order Details",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "Nrf6xN6vJUXlcxEzQVp39icPXXM",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "OrderAuditLog",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "w8tnwewL0gAmopbKPHxN9I2.Bj8",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "Orders",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "EayN2ltJbUT_Qbc87ahox.1Y74E",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "Territories",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "VLdp3YXf_Evek5O9W22Nsin3BNI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "AlexTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "tob3Rb.FZc9bDNMU4njyOfXOsfw",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "PlugNPlayTable",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "3H5lBiL_2urJ3Ga9cLrKWM4cZ8w",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "SocialMedia",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "ToN9wkgA.E1gihEWuAFQtQkAAp0",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "TableTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "IRUgzI8NOHLtRtRA6RQQvOjk.Dg",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxTable50",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "zYYXszbSmF9qIZ6j1X8p78euW6U",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxtest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "FApt3Zowpzo_18tElWMTstLLGQ0",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "quickTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "KwEU0MNrbwifkMpnv_AOd8jJoE4",
+    "differenceType" : "Add",
+    "objectType" : "Procedure",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "spTest",
+      "definition" : null
+    },
+    "to" : null
+  } ],
+  "sourcePreparationInfo" : null,
+  "targetPreparationInfo" : null
+}
+
+[2025-10-07T12:26:35.416Z] Found 27 differences
+[2025-10-07T12:26:41.450Z] Starting capture changes from environment: development
+[2025-10-07T12:26:41.451Z] Flyway diff command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T12:26:55.010Z] Diff result success: true
+[2025-10-07T12:26:55.011Z] Diff stdout: {
+  "differences" : [ {
+    "id" : "y7y.EDZfpdzO7Dh45lNcpq_HZMI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "EmployeeTerritories",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "yCC1vdtGjWgXez5t7wc3fvwIxUw",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "FlightRoute",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "J4b4EZXDZREwKHohiZB7aXgrVOE",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "Flight",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "0GRurPaS440OM4jbDJOleXFHP7g",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "MaintenanceLog",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "9Qqd6J1L30RkLxMH6HadlEhCRBo",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "Region",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "QWbrNMfsRMHDXk3GQpF2.15qtcM",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "Shippers",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "9z2yFOXs9xNt.o9NLlpchF9p2Bc",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Logistics",
+      "name" : "Suppliers",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "Et67OwDefUD5QIwkMINZ_tXC0o4",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Operation",
+      "name" : "Categories",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "5qEs3pslcisiZqVXdjtD6rG5XkY",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Operation",
+      "name" : "Employees",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "y58D4X2hsaGStw9JuxNkMCIagmw",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Operation",
+      "name" : "Products",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "Z_GOsaLjnEpeJpM8JFABBMzjgrQ",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "CustomerDemographics",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "1IHFv3WZHR63TgGK7bYlcVCwk3Y",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "CustomersFeedback",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "jtJGiu461jOkRty3A83UVHNNlz8",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "Customers",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "bgXz52mCzUqOiknUd1DPctC2lNM",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "DiscountCode",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "rBK2wr3PuHh5NEuWaZObVV2DIe4",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "LoyaltyProgram",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "KMRuJ2xM0vKGf4b7LQnfN_RYJ8Y",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "Order Details",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "Nrf6xN6vJUXlcxEzQVp39icPXXM",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "OrderAuditLog",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "w8tnwewL0gAmopbKPHxN9I2.Bj8",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "Orders",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "EayN2ltJbUT_Qbc87ahox.1Y74E",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "Sales",
+      "name" : "Territories",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "VLdp3YXf_Evek5O9W22Nsin3BNI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "AlexTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "tob3Rb.FZc9bDNMU4njyOfXOsfw",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "PlugNPlayTable",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "3H5lBiL_2urJ3Ga9cLrKWM4cZ8w",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "SocialMedia",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "ToN9wkgA.E1gihEWuAFQtQkAAp0",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "TableTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "IRUgzI8NOHLtRtRA6RQQvOjk.Dg",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxTable50",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "zYYXszbSmF9qIZ6j1X8p78euW6U",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxtest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "FApt3Zowpzo_18tElWMTstLLGQ0",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "quickTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "KwEU0MNrbwifkMpnv_AOd8jJoE4",
+    "differenceType" : "Add",
+    "objectType" : "Procedure",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "spTest",
+      "definition" : null
+    },
+    "to" : null
+  } ],
+  "sourcePreparationInfo" : null,
+  "targetPreparationInfo" : null
+}
+
+[2025-10-07T12:26:55.012Z] Found change IDs: y7y.EDZfpdzO7Dh45lNcpq_HZMI, yCC1vdtGjWgXez5t7wc3fvwIxUw, J4b4EZXDZREwKHohiZB7aXgrVOE, 0GRurPaS440OM4jbDJOleXFHP7g, 9Qqd6J1L30RkLxMH6HadlEhCRBo, QWbrNMfsRMHDXk3GQpF2.15qtcM, 9z2yFOXs9xNt.o9NLlpchF9p2Bc, Et67OwDefUD5QIwkMINZ_tXC0o4, 5qEs3pslcisiZqVXdjtD6rG5XkY, y58D4X2hsaGStw9JuxNkMCIagmw, Z_GOsaLjnEpeJpM8JFABBMzjgrQ, 1IHFv3WZHR63TgGK7bYlcVCwk3Y, jtJGiu461jOkRty3A83UVHNNlz8, bgXz52mCzUqOiknUd1DPctC2lNM, rBK2wr3PuHh5NEuWaZObVV2DIe4, KMRuJ2xM0vKGf4b7LQnfN_RYJ8Y, Nrf6xN6vJUXlcxEzQVp39icPXXM, w8tnwewL0gAmopbKPHxN9I2.Bj8, EayN2ltJbUT_Qbc87ahox.1Y74E, VLdp3YXf_Evek5O9W22Nsin3BNI, tob3Rb.FZc9bDNMU4njyOfXOsfw, 3H5lBiL_2urJ3Ga9cLrKWM4cZ8w, ToN9wkgA.E1gihEWuAFQtQkAAp0, IRUgzI8NOHLtRtRA6RQQvOjk.Dg, zYYXszbSmF9qIZ6j1X8p78euW6U, FApt3Zowpzo_18tElWMTstLLGQ0, KwEU0MNrbwifkMpnv_AOd8jJoE4
+[2025-10-07T12:26:55.012Z] Flyway capture command: flyway model "-changes=y7y.EDZfpdzO7Dh45lNcpq_HZMI,yCC1vdtGjWgXez5t7wc3fvwIxUw,J4b4EZXDZREwKHohiZB7aXgrVOE,0GRurPaS440OM4jbDJOleXFHP7g,9Qqd6J1L30RkLxMH6HadlEhCRBo,QWbrNMfsRMHDXk3GQpF2.15qtcM,9z2yFOXs9xNt.o9NLlpchF9p2Bc,Et67OwDefUD5QIwkMINZ_tXC0o4,5qEs3pslcisiZqVXdjtD6rG5XkY,y58D4X2hsaGStw9JuxNkMCIagmw,Z_GOsaLjnEpeJpM8JFABBMzjgrQ,1IHFv3WZHR63TgGK7bYlcVCwk3Y,jtJGiu461jOkRty3A83UVHNNlz8,bgXz52mCzUqOiknUd1DPctC2lNM,rBK2wr3PuHh5NEuWaZObVV2DIe4,KMRuJ2xM0vKGf4b7LQnfN_RYJ8Y,Nrf6xN6vJUXlcxEzQVp39icPXXM,w8tnwewL0gAmopbKPHxN9I2.Bj8,EayN2ltJbUT_Qbc87ahox.1Y74E,VLdp3YXf_Evek5O9W22Nsin3BNI,tob3Rb.FZc9bDNMU4njyOfXOsfw,3H5lBiL_2urJ3Ga9cLrKWM4cZ8w,ToN9wkgA.E1gihEWuAFQtQkAAp0,IRUgzI8NOHLtRtRA6RQQvOjk.Dg,zYYXszbSmF9qIZ6j1X8p78euW6U,FApt3Zowpzo_18tElWMTstLLGQ0,KwEU0MNrbwifkMpnv_AOd8jJoE4" -workingDirectory="c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack"
+[2025-10-07T12:27:01.140Z] Capture result success: true
+[2025-10-07T12:27:01.141Z] Capture stdout: Flyway Enterprise Edition 11.11.2 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Saved to schema model
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Stored Procedures\dbo.spTest.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Logistics.EmployeeTerritories.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Logistics.Flight.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Logistics.FlightRoute.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Logistics.MaintenanceLog.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Logistics.Region.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Logistics.Shippers.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Logistics.Suppliers.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Operation.Categories.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Operation.Employees.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Operation.Products.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.CustomerDemographics.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.Customers.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.CustomersFeedback.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.DiscountCode.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.LoyaltyProgram.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.Order Details.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.OrderAuditLog.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.Orders.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\Sales.Territories.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.AlexTest.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.PlugNPlayTable.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.SocialMedia.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.TableTest.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.huxTable50.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.huxtest.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.quickTest.sql
+
+---------------------------------------------------------------------------------------------------------
+A more recent version of Flyway is available. Find out more about Flyway 11.13.2 at https://rd.gt/3rXiSlV
+---------------------------------------------------------------------------------------------------------
+
+[2025-10-07T12:33:16.884Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T12:33:16.885Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T12:33:16.886Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T12:33:16.890Z] Found environments: 
+[2025-10-07T12:33:16.891Z] Checking Flyway authentication status...
+[2025-10-07T12:33:18.003Z] Starting scan for changes from environment: development
+[2025-10-07T12:33:18.003Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T12:34:12.886Z] Auth result success: true
+[2025-10-07T12:34:12.886Z] Auth stdout: WARNING: No locations configured and default location 'sql' not found.
+You are now licensed for:
+Flyway Enterprise Edition 11.11.2 by Redgate
+
+
+---------------------------------------------------------------------------------------------------------
+A more recent version of Flyway is available. Find out more about Flyway 11.13.2 at https://rd.gt/3rXiSlV
+---------------------------------------------------------------------------------------------------------
+
+[2025-10-07T12:34:34.076Z] Flyway exit code: 0
+[2025-10-07T12:34:34.078Z] Flyway stdout: {
+  "differences" : [ {
+    "id" : "VLdp3YXf_Evek5O9W22Nsin3BNI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "AlexTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "zYYXszbSmF9qIZ6j1X8p78euW6U",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxtest",
+      "definition" : null
+    },
+    "to" : null
+  } ],
+  "sourcePreparationInfo" : null,
+  "targetPreparationInfo" : null
+}
+
+[2025-10-07T12:34:34.079Z] Found 2 differences
+[2025-10-07T12:35:40.421Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T12:35:40.422Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T12:35:40.423Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T12:35:40.424Z] Found environments: 
+[2025-10-07T12:35:40.425Z] Checking Flyway authentication status...
+[2025-10-07T12:35:41.364Z] Starting scan for changes from environment: development
+[2025-10-07T12:35:41.365Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T12:35:56.047Z] Flyway exit code: 0
+[2025-10-07T12:35:56.048Z] Flyway stdout: {
+  "differences" : [ {
+    "id" : "VLdp3YXf_Evek5O9W22Nsin3BNI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "AlexTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "zYYXszbSmF9qIZ6j1X8p78euW6U",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxtest",
+      "definition" : null
+    },
+    "to" : null
+  } ],
+  "sourcePreparationInfo" : null,
+  "targetPreparationInfo" : null
+}
+
+[2025-10-07T12:35:56.049Z] Found 2 differences
+[2025-10-07T13:06:22.537Z] Flyway VS Code Extension - Project Loaded from Browse
+[2025-10-07T13:06:22.538Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:06:22.538Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:06:22.575Z] Found environments: 
+[2025-10-07T13:06:24.553Z] Starting scan for changes from environment: development
+[2025-10-07T13:06:24.554Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:06:26.105Z] Starting scan for changes from environment: development
+[2025-10-07T13:06:26.105Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:06:28.674Z] Starting scan for changes from environment: development
+[2025-10-07T13:06:28.675Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:06:29.316Z] Starting scan for changes from environment: development
+[2025-10-07T13:06:29.317Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:06:37.249Z] Running Flyway authentication...
+[2025-10-07T13:06:37.250Z] Flyway auth command: flyway auth -IAgreeToTheEula
+[2025-10-07T13:07:36.222Z] Flyway VS Code Extension - Project Loaded from Browse
+[2025-10-07T13:07:36.223Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:07:36.223Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:07:36.224Z] Found environments: 
+[2025-10-07T13:07:38.725Z] Starting scan for changes from environment: development
+[2025-10-07T13:07:38.726Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:07:46.987Z] Flyway exit code: 0
+[2025-10-07T13:07:46.988Z] Flyway stdout: {
+  "differences" : [ {
+    "id" : "VLdp3YXf_Evek5O9W22Nsin3BNI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "AlexTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "zYYXszbSmF9qIZ6j1X8p78euW6U",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxtest",
+      "definition" : null
+    },
+    "to" : null
+  } ],
+  "sourcePreparationInfo" : null,
+  "targetPreparationInfo" : null
+}
+
+[2025-10-07T13:07:46.988Z] Found 2 differences
+[2025-10-07T13:17:47.404Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T13:17:47.404Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:17:47.405Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:17:47.407Z] Found environments: 
+[2025-10-07T13:17:47.408Z] Checking Flyway authentication status...
+[2025-10-07T13:17:51.939Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T13:17:51.939Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:17:51.940Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:17:51.941Z] Found environments: 
+[2025-10-07T13:17:51.942Z] Checking Flyway authentication status...
+[2025-10-07T13:17:56.574Z] Flyway VS Code Extension - Project Loaded from Browse
+[2025-10-07T13:17:56.574Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:17:56.575Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:17:56.577Z] Found environments: 
+[2025-10-07T13:17:58.135Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T13:17:58.135Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:17:58.136Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:17:58.137Z] Found environments: 
+[2025-10-07T13:17:58.137Z] Checking Flyway authentication status...
+[2025-10-07T13:18:04.546Z] Starting scan for changes from environment: development
+[2025-10-07T13:18:04.547Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:18:05.999Z] Starting scan for changes from environment: development
+[2025-10-07T13:18:06.000Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:22:27.296Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T13:22:27.297Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:22:27.298Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:22:27.299Z] Found environments: 
+[2025-10-07T13:22:27.300Z] Checking Flyway authentication status...
+[2025-10-07T13:22:38.643Z] Starting scan for changes from environment: development
+[2025-10-07T13:22:38.644Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:22:56.453Z] Flyway exit code: 0
+[2025-10-07T13:22:56.454Z] Flyway stdout: {
+  "differences" : [ {
+    "id" : "VLdp3YXf_Evek5O9W22Nsin3BNI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "AlexTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "zYYXszbSmF9qIZ6j1X8p78euW6U",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxtest",
+      "definition" : null
+    },
+    "to" : null
+  } ],
+  "sourcePreparationInfo" : null,
+  "targetPreparationInfo" : null
+}
+
+[2025-10-07T13:22:56.455Z] Found 2 differences
+[2025-10-07T13:25:40.100Z] Flyway VS Code Extension - Project Loaded from Browse
+[2025-10-07T13:25:40.101Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:25:40.101Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:25:40.102Z] Found environments: 
+[2025-10-07T13:25:40.742Z] Flyway VS Code Extension - Project Loaded
+[2025-10-07T13:25:40.743Z] Config Path: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml
+[2025-10-07T13:25:40.744Z] Working Directory: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack
+[2025-10-07T13:25:40.745Z] Found environments: 
+[2025-10-07T13:25:40.746Z] Checking Flyway authentication status...
+[2025-10-07T13:25:42.893Z] Starting scan for changes from environment: development
+[2025-10-07T13:25:42.894Z] Flyway command: flyway '-diff.source=development' '-diff.target=schemaModel' -configFiles='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\flyway.toml' -schemaModelLocation='c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\' -outputType=json diff
+[2025-10-07T13:26:03.494Z] Flyway exit code: 0
+[2025-10-07T13:26:03.494Z] Flyway stdout: {
+  "differences" : [ {
+    "id" : "VLdp3YXf_Evek5O9W22Nsin3BNI",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "AlexTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "3H5lBiL_2urJ3Ga9cLrKWM4cZ8w",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "SocialMedia",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "ToN9wkgA.E1gihEWuAFQtQkAAp0",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "TableTest",
+      "definition" : null
+    },
+    "to" : null
+  }, {
+    "id" : "zYYXszbSmF9qIZ6j1X8p78euW6U",
+    "differenceType" : "Add",
+    "objectType" : "Table",
+    "from" : {
+      "schema" : "dbo",
+      "name" : "huxtest",
+      "definition" : null
+    },
+    "to" : null
+  } ],
+  "sourcePreparationInfo" : null,
+  "targetPreparationInfo" : null
+}
+
+[2025-10-07T13:26:03.495Z] Found 4 differences
+[2025-10-07T13:26:08.558Z] Starting capture changes from environment: development
+[2025-10-07T13:26:08.559Z] Using selected change IDs: VLdp3YXf_Evek5O9W22Nsin3BNI, ToN9wkgA.E1gihEWuAFQtQkAAp0, zYYXszbSmF9qIZ6j1X8p78euW6U
+[2025-10-07T13:26:08.560Z] Flyway capture command: flyway model "-changes=VLdp3YXf_Evek5O9W22Nsin3BNI,ToN9wkgA.E1gihEWuAFQtQkAAp0,zYYXszbSmF9qIZ6j1X8p78euW6U" -workingDirectory="c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack"
+[2025-10-07T13:26:17.610Z] Capture result success: true
+[2025-10-07T13:26:17.611Z] Capture stdout: Flyway Enterprise Edition 11.11.2 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Saved to schema model
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.AlexTest.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.TableTest.sql
+ File updated: c:\Users\Huxley.Kendell\OneDrive - Redgate\Desktop\Autopilot\Dev\Flyway-AutoPilot-FastTrack\schema-model\Tables\dbo.huxtest.sql
+
+---------------------------------------------------------------------------------------------------------
+A more recent version of Flyway is available. Find out more about Flyway 11.13.2 at https://rd.gt/3rXiSlV
+---------------------------------------------------------------------------------------------------------
+
