@@ -1,0 +1,422 @@
+# This is a best practice Flyway Enterprise workflow using the official Redgate Flyway Docker image
+# on a Windows self-hosted agent with Docker Desktop installed.
+#
+# IMPORTANT: Pin the image tag below to the version deployed by Ansible on your agents.
+# Using 'latest-azure' will pull whatever tag is cached locally, which is correct if Ansible
+# manages the image. If Ansible pins a specific version (e.g. 12.4-azure), match it here.
+#
+# ===========================
+# Pipeline Name: AzureDevOps-Flyway-CICD-Pipeline_Docker_Windows.yml
+# Version: 1.0.0
+# Author: Redgate Software Ltd
+# Description: Azure DevOps YAML Pipeline for Windows Runners using Flyway Docker image
+# ===========================
+
+name: Flyway-AutoPilot-Docker-Pipeline-Windows
+
+trigger: none
+#   branches:
+#     include:
+#       - release
+#   paths:
+#     include:
+#       - migrations/*
+
+# Step 1: Stage Variables - So that all variables are kept secure, it's recommended that Library Variable Groups are used.
+### Global Stage Variables - Create 'AutoPilotGlobal' Variable Group ###
+### To Create a Library Variable Group, Click Pipelines > Library > + Variable Group ###
+# "FLYWAY_EMAIL" - Email linked to the Redgate account that created the PAT.
+# "FLYWAY_TOKEN" - PAT value (treat like a password; use secure variables or a Library Group).
+# "AGENT_POOL" - The name of the agent pool to be used throughout the pipeline.
+# "FLYWAY_AUTH_DISABLED" (Optional) - Set to true to skip Flyway authentication on all commands.
+### End of Global Stage Variable Group ###
+
+### Build Stage Variables - Create 'AutoPilotBuild' Variable Group ###
+# "TARGET_DATABASE_USERNAME" - Leave blank if Windows Integrated Security is used (default).
+# "TARGET_DATABASE_PASSWORD" - Leave blank if Windows Integrated Security is used (default).
+# "CUSTOM_PARAMS" - Optional: used for passing custom Flyway parameters to each Flyway command.
+### End of Build Stage Variable Group ###
+
+### Test Stage Variables - Create 'AutoPilotTest' Variable Group ###
+# "TARGET_DATABASE_USERNAME" - Leave blank if Windows Integrated Security is used (default).
+# "TARGET_DATABASE_PASSWORD" - Leave blank if Windows Integrated Security is used (default).
+# "REPORT_DATABASE_USERNAME" - Leave blank if Windows Integrated Security is used (default).
+# "REPORT_DATABASE_PASSWORD" - Leave blank if Windows Integrated Security is used (default).
+# "CUSTOM_PARAMS" - Optional.
+### End of Test Stage Variable Group ###
+
+### Prod Stage Variables - Create 'AutoPilotProd' Variable Group ###
+# "TARGET_DATABASE_USERNAME" - Leave blank if Windows Integrated Security is used (default).
+# "TARGET_DATABASE_PASSWORD" - Leave blank if Windows Integrated Security is used (default).
+# "REPORT_DATABASE_USERNAME" - Leave blank if Windows Integrated Security is used (default).
+# "REPORT_DATABASE_PASSWORD" - Leave blank if Windows Integrated Security is used (default).
+# "CUSTOM_PARAMS" - Optional.
+### End of Prod Stage Variable Group ###
+
+pool:
+  name: "$(AGENT_POOL)"
+  #vmImage: "windows-latest" # Use this instead for a Microsoft-hosted Windows agent
+
+variables:
+  WORKING_DIRECTORY: $(System.DefaultWorkingDirectory)
+  system.debug: 'false'
+
+  group: "AutoPilotGlobal" # Expected Variables: FLYWAY_EMAIL / FLYWAY_TOKEN / AGENT_POOL
+
+  # Pin this to the image version deployed by Ansible on your agents.
+  # The -azure variant has no entrypoint, so every call must begin with 'flyway' explicitly.
+  # See: https://hub.docker.com/r/redgate/flyway
+  FLYWAY_DOCKER_IMAGE: "redgate/flyway:latest-azure"
+
+  BASELINE_VERSION: "001"
+  FIRST_UNDO_SCRIPT: "002"
+
+  FLYWAY_PUBLISH_RESULT: "false"
+  FLYWAY_DRIFT_ON_MIGRATE: "true"
+
+### End of Pipeline Variables - No further changes required below this line for default workflow ###
+
+stages:
+  - stage: Build
+    displayName: Build Stage
+    jobs:
+    - job: Build
+      variables:
+      - group: "AutoPilotGlobal"
+      - group: "AutoPilotBuild"
+      - name: DATABASE_NAME
+        value: "AutoPilotBuild"
+      - name: TARGET_ENVIRONMENT
+        value: "Build"
+      - name: CUSTOM_PARAMETERS
+        value: $[coalesce(variables['CUSTOM_PARAMS'], '')]
+      - name: EXECUTE_BUILD
+        value: "true"
+      - name: publishArtifacts
+        value: "true"
+
+      steps:
+        # Step 1 - Clean the Build database so the build always starts from an empty state
+        - script: |
+            docker run --rm ^
+              -v "$(WORKING_DIRECTORY):/flyway/project" ^
+              -e FLYWAY_EMAIL=$(FLYWAY_EMAIL) ^
+              -e FLYWAY_TOKEN=$(FLYWAY_TOKEN) ^
+              -e FLYWAY_CLEAN_DISABLED=false ^
+              $(FLYWAY_DOCKER_IMAGE) flyway info clean info ^
+              -environment="$(TARGET_ENVIRONMENT)" ^
+              -user="$(TARGET_DATABASE_USERNAME)" ^
+              -password="$(TARGET_DATABASE_PASSWORD)" ^
+              -configFiles="/flyway/project/flyway.toml" ^
+              -locations="filesystem:/flyway/project/migrations" ^
+              "-environments.$(TARGET_ENVIRONMENT).provisioner=clean" ^
+              $(CUSTOM_PARAMETERS)
+          continueOnError: false
+          workingDirectory: '$(WORKING_DIRECTORY)'
+          displayName: 'Clean Build DB'
+          condition: and(succeeded(), eq(variables['EXECUTE_BUILD'], true))
+
+        # Step 2 - Migrate all scripts against the empty Build database to verify they deploy cleanly
+        - script: |
+            docker run --rm ^
+              -v "$(WORKING_DIRECTORY):/flyway/project" ^
+              -e FLYWAY_EMAIL=$(FLYWAY_EMAIL) ^
+              -e FLYWAY_TOKEN=$(FLYWAY_TOKEN) ^
+              $(FLYWAY_DOCKER_IMAGE) flyway info migrate info ^
+              -environment="$(TARGET_ENVIRONMENT)" ^
+              -user="$(TARGET_DATABASE_USERNAME)" ^
+              -password="$(TARGET_DATABASE_PASSWORD)" ^
+              -baselineOnMigrate=true ^
+              -configFiles="/flyway/project/flyway.toml" ^
+              -locations="filesystem:/flyway/project/migrations" ^
+              "-publishResult=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-flywayServicePublish.publishReport=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-reportEnabled=$(FLYWAY_PUBLISH_RESULT)" ^
+              $(CUSTOM_PARAMETERS)
+          continueOnError: false
+          workingDirectory: '$(WORKING_DIRECTORY)'
+          condition: and(succeeded(), eq(variables['EXECUTE_BUILD'], true))
+          displayName: 'Validate Migrate Scripts'
+
+        # Step 3 (Optional) - Run undo scripts to verify rollbacks can execute successfully
+        - script: |
+            docker run --rm ^
+              -v "$(WORKING_DIRECTORY):/flyway/project" ^
+              -e FLYWAY_EMAIL=$(FLYWAY_EMAIL) ^
+              -e FLYWAY_TOKEN=$(FLYWAY_TOKEN) ^
+              $(FLYWAY_DOCKER_IMAGE) flyway info undo info ^
+              -environment="$(TARGET_ENVIRONMENT)" ^
+              -user="$(TARGET_DATABASE_USERNAME)" ^
+              -password="$(TARGET_DATABASE_PASSWORD)" ^
+              -configFiles="/flyway/project/flyway.toml" ^
+              -locations="filesystem:/flyway/project/migrations" ^
+              -target="$(FIRST_UNDO_SCRIPT)" ^
+              $(CUSTOM_PARAMETERS)
+          continueOnError: true
+          workingDirectory: '$(WORKING_DIRECTORY)'
+          condition: and(succeeded(), eq(variables['EXECUTE_BUILD'], true))
+          displayName: 'Validate Undo Scripts'
+
+        # ADO - Copy in-scope build files to the artifact staging directory
+        - task: CopyFiles@2
+          condition: succeeded()
+          inputs:
+            SourceFolder: '$(WORKING_DIRECTORY)'
+            Contents: |
+              !flyway-*/**/*
+              !.git/**/*
+              !.git*/**/*
+              **/schema-model/**/*
+              **/migrations/**/*
+              **/backups/**/*
+              **/flyway.toml
+              **/Filter.scpf
+            TargetFolder: '$(System.ArtifactsDirectory)'
+
+        # ADO - Publish the validated project files as a build artifact
+        - task: PublishBuildArtifacts@1
+          condition: succeeded()
+          displayName: 'Publish Build Artifact'
+          inputs:
+            ArtifactName: 'Flyway-CI-$(Build.BuildId)'
+            PathtoPublish: '$(System.ArtifactsDirectory)'
+
+  - stage: Test
+    displayName: Test Stage
+    dependsOn: Build
+    variables:
+      - group: "AutoPilotGlobal"
+      - group: "AutoPilotTest"
+      - name: DATABASE_NAME
+        value: "AutoPilotTest"
+      - name: TARGET_ENVIRONMENT
+        value: "Test"
+      - name: REPORT_ENVIRONMENT
+        value: "Check"
+      - name: CUSTOM_PARAMETERS
+        value: $[coalesce(variables['CUSTOM_PARAMS'], '')]
+      - name: generateReport
+        value: "true"
+      - name: pauseForCodeReview
+        value: "false"
+      - name: FLYWAY_CHECK_DRIFT_ON_MIGRATE
+        value: "$(FLYWAY_DRIFT_ON_MIGRATE)"
+    jobs:
+    - job: ChangeReport
+      displayName: "Flyway - Pre Release Change Report"
+      variables:
+        EXAMPLE: ""
+      steps:
+        # Pre-Req - Download the validated build artifact
+        - task: DownloadBuildArtifacts@0
+          condition: eq(variables['generateReport'], true)
+          inputs:
+            buildType: 'current'
+            downloadType: 'single'
+            artifactName: 'Flyway-CI-$(Build.BuildId)'
+            downloadPath: '$(System.ArtifactsDirectory)'
+
+        # Step 1 - Generate a pre-release check report covering drift and pending changes
+        - script: |
+            docker run --rm ^
+              -v "$(System.ArtifactsDirectory):/flyway/artifacts" ^
+              -e FLYWAY_EMAIL=$(FLYWAY_EMAIL) ^
+              -e FLYWAY_TOKEN=$(FLYWAY_TOKEN) ^
+              $(FLYWAY_DOCKER_IMAGE) flyway check -dryrun -changes -drift info ^
+              -environment="$(TARGET_ENVIRONMENT)" ^
+              -user="$(TARGET_DATABASE_USERNAME)" ^
+              -password="$(TARGET_DATABASE_PASSWORD)" ^
+              -check.buildEnvironment="$(REPORT_ENVIRONMENT)" ^
+              -environments.$(REPORT_ENVIRONMENT).user="$(REPORT_DATABASE_USERNAME)" ^
+              -environments.$(REPORT_ENVIRONMENT).password="$(REPORT_DATABASE_PASSWORD)" ^
+              -configFiles="/flyway/artifacts/Flyway-CI-$(Build.BuildId)/flyway.toml" ^
+              -locations="filesystem:/flyway/artifacts/Flyway-CI-$(Build.BuildId)/migrations" ^
+              "-reportFilename=/flyway/artifacts/Flyway-CI-$(Build.BuildId)/reports/$(DATABASE_NAME)-Run-$(Build.BuildId)-Check-Report.html" ^
+              "-publishResult=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-flywayServicePublish.publishReport=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-reportEnabled=$(FLYWAY_PUBLISH_RESULT)" ^
+              $(CUSTOM_PARAMETERS)
+          workingDirectory: '$(WORKING_DIRECTORY)'
+          condition: and(succeeded(), eq(variables['generateReport'], true))
+          continueOnError: false
+          displayName: 'Flyway Check Report'
+
+        # Step 2 - Publish the check report as a pipeline artifact
+        - task: PublishBuildArtifacts@1
+          displayName: 'Publish Check Report'
+          condition: and(succeeded(), eq(variables['generateReport'], true))
+          inputs:
+            ArtifactName: 'Flyway-CD-Reports-$(Build.BuildId)'
+            PathtoPublish: '$(System.ArtifactsDirectory)\Flyway-CI-$(Build.BuildId)\reports\$(DATABASE_NAME)-Run-$(Build.BuildId)-Check-Report.html'
+
+    - job: CodeReview
+      displayName: Code Review
+      dependsOn: ChangeReport
+      pool: server
+      steps:
+        - task: ManualValidation@0
+          condition: eq(variables['pauseForCodeReview'], true)
+          displayName: 'Review Change Report Prior To Release'
+          timeoutInMinutes: 4320
+          inputs:
+            notifyUsers: |
+              user@email.com
+              example@example.com
+            instructions: 'Review changes'
+
+    - job: Deploy
+      displayName: "Deploy"
+      dependsOn: CodeReview
+      variables:
+        EXAMPLE: ""
+      steps:
+        # Pre-Req - Download the validated build artifact
+        - task: DownloadBuildArtifacts@0
+          inputs:
+            buildType: 'current'
+            downloadType: 'single'
+            artifactName: 'Flyway-CI-$(Build.BuildId)'
+            downloadPath: '$(System.ArtifactsDirectory)'
+
+        # Step 1 - Deploy pending migrations to the Test environment
+        - script: |
+            docker run --rm ^
+              -v "$(System.ArtifactsDirectory):/flyway/artifacts" ^
+              -e FLYWAY_EMAIL=$(FLYWAY_EMAIL) ^
+              -e FLYWAY_TOKEN=$(FLYWAY_TOKEN) ^
+              $(FLYWAY_DOCKER_IMAGE) flyway info migrate info ^
+              -environment="$(TARGET_ENVIRONMENT)" ^
+              -user="$(TARGET_DATABASE_USERNAME)" ^
+              -password="$(TARGET_DATABASE_PASSWORD)" ^
+              -baselineOnMigrate=true ^
+              -baselineVersion="$(BASELINE_VERSION)" ^
+              -configFiles="/flyway/artifacts/Flyway-CI-$(Build.BuildId)/flyway.toml" ^
+              -locations="filesystem:/flyway/artifacts/Flyway-CI-$(Build.BuildId)/migrations" ^
+              "-publishResult=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-flywayServicePublish.publishReport=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-reportEnabled=$(FLYWAY_PUBLISH_RESULT)" ^
+              $(CUSTOM_PARAMETERS)
+          condition: succeeded()
+          continueOnError: false
+          workingDirectory: '$(WORKING_DIRECTORY)'
+          displayName: 'Migrate Test DB'
+
+  - stage: Prod
+    displayName: Prod Stage
+    dependsOn: Test
+    variables:
+      - group: "AutoPilotGlobal"
+      - group: "AutoPilotProd"
+      - name: DATABASE_NAME
+        value: "AutoPilotProd"
+      - name: TARGET_ENVIRONMENT
+        value: "Prod"
+      - name: REPORT_ENVIRONMENT
+        value: "Check"
+      - name: CUSTOM_PARAMETERS
+        value: $[coalesce(variables['CUSTOM_PARAMS'], '')]
+      - name: generateReport
+        value: "true"
+      - name: pauseForCodeReview
+        value: "true"
+      - name: FLYWAY_CHECK_DRIFT_ON_MIGRATE
+        value: "$(FLYWAY_DRIFT_ON_MIGRATE)"
+    jobs:
+    - job: ChangeReport
+      displayName: "Flyway - Pre Release Change Report"
+      variables:
+        EXAMPLE: ""
+      steps:
+        # Pre-Req - Download the validated build artifact
+        - task: DownloadBuildArtifacts@0
+          condition: eq(variables['generateReport'], true)
+          inputs:
+            buildType: 'current'
+            downloadType: 'single'
+            artifactName: 'Flyway-CI-$(Build.BuildId)'
+            downloadPath: '$(System.ArtifactsDirectory)'
+
+        # Step 1 - Generate a pre-release check report covering drift and pending changes
+        - script: |
+            docker run --rm ^
+              -v "$(System.ArtifactsDirectory):/flyway/artifacts" ^
+              -e FLYWAY_EMAIL=$(FLYWAY_EMAIL) ^
+              -e FLYWAY_TOKEN=$(FLYWAY_TOKEN) ^
+              $(FLYWAY_DOCKER_IMAGE) flyway check -dryrun -changes -drift info ^
+              -environment="$(TARGET_ENVIRONMENT)" ^
+              -user="$(TARGET_DATABASE_USERNAME)" ^
+              -password="$(TARGET_DATABASE_PASSWORD)" ^
+              -check.buildEnvironment="$(REPORT_ENVIRONMENT)" ^
+              -environments.$(REPORT_ENVIRONMENT).user="$(REPORT_DATABASE_USERNAME)" ^
+              -environments.$(REPORT_ENVIRONMENT).password="$(REPORT_DATABASE_PASSWORD)" ^
+              -configFiles="/flyway/artifacts/Flyway-CI-$(Build.BuildId)/flyway.toml" ^
+              -locations="filesystem:/flyway/artifacts/Flyway-CI-$(Build.BuildId)/migrations" ^
+              "-reportFilename=/flyway/artifacts/Flyway-CI-$(Build.BuildId)/reports/$(DATABASE_NAME)-Run-$(Build.BuildId)-Check-Report.html" ^
+              "-publishResult=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-flywayServicePublish.publishReport=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-reportEnabled=$(FLYWAY_PUBLISH_RESULT)" ^
+              $(CUSTOM_PARAMETERS)
+          workingDirectory: '$(WORKING_DIRECTORY)'
+          condition: eq(variables['generateReport'], true)
+          continueOnError: false
+          displayName: 'Flyway Check Report'
+
+        # Step 2 - Publish the check report as a pipeline artifact
+        - task: PublishBuildArtifacts@1
+          displayName: 'Publish Check Report'
+          condition: eq(variables['generateReport'], true)
+          inputs:
+            ArtifactName: 'Flyway-CD-Reports-$(Build.BuildId)'
+            PathtoPublish: '$(System.ArtifactsDirectory)\Flyway-CI-$(Build.BuildId)\reports\$(DATABASE_NAME)-Run-$(Build.BuildId)-Check-Report.html'
+
+    - job: CodeReview
+      displayName: Code Review
+      dependsOn: ChangeReport
+      pool: server
+      steps:
+        - task: ManualValidation@0
+          displayName: 'Review Change Report Prior To Release'
+          condition: eq(variables['pauseForCodeReview'], true)
+          timeoutInMinutes: 4320
+          inputs:
+            notifyUsers: |
+              user@email.com
+              example@example.com
+            instructions: 'Review changes'
+
+    - job: Deploy
+      displayName: "Deploy"
+      dependsOn: CodeReview
+      variables:
+        EXAMPLE: ""
+      steps:
+        # Pre-Req - Download the validated build artifact
+        - task: DownloadBuildArtifacts@0
+          inputs:
+            buildType: 'current'
+            downloadType: 'single'
+            artifactName: 'Flyway-CI-$(Build.BuildId)'
+            downloadPath: '$(System.ArtifactsDirectory)'
+
+        # Step 1 - Deploy pending migrations to the Prod environment
+        - script: |
+            docker run --rm ^
+              -v "$(System.ArtifactsDirectory):/flyway/artifacts" ^
+              -e FLYWAY_EMAIL=$(FLYWAY_EMAIL) ^
+              -e FLYWAY_TOKEN=$(FLYWAY_TOKEN) ^
+              $(FLYWAY_DOCKER_IMAGE) flyway info migrate info ^
+              -environment="$(TARGET_ENVIRONMENT)" ^
+              -user="$(TARGET_DATABASE_USERNAME)" ^
+              -password="$(TARGET_DATABASE_PASSWORD)" ^
+              -baselineOnMigrate=true ^
+              -baselineVersion="$(BASELINE_VERSION)" ^
+              -configFiles="/flyway/artifacts/Flyway-CI-$(Build.BuildId)/flyway.toml" ^
+              -locations="filesystem:/flyway/artifacts/Flyway-CI-$(Build.BuildId)/migrations" ^
+              "-publishResult=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-flywayServicePublish.publishReport=$(FLYWAY_PUBLISH_RESULT)" ^
+              "-reportEnabled=$(FLYWAY_PUBLISH_RESULT)" ^
+              $(CUSTOM_PARAMETERS)
+          condition: succeeded()
+          continueOnError: false
+          workingDirectory: '$(WORKING_DIRECTORY)'
+          displayName: 'Migrate Prod DB'
